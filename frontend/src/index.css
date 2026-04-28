@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Turing Machine Visualizer — Design System
+   All colors HSL. Tokens drive both light & dark themes.
+*/
+
+@layer base {
+  :root {
+    /* Light = warm beige / cookie */
+    --background: 36 38% 92%;
+    --foreground: 30 15% 12%;
+
+    --card: 36 45% 96%;
+    --card-foreground: 30 15% 12%;
+
+    --popover: 36 45% 96%;
+    --popover-foreground: 30 15% 12%;
+
+    /* Primary = warm cookie brown */
+    --primary: 28 45% 38%;
+    --primary-foreground: 36 45% 96%;
+    --primary-glow: 32 55% 55%;
+
+    --secondary: 34 32% 86%;
+    --secondary-foreground: 30 15% 12%;
+
+    --muted: 34 28% 84%;
+    --muted-foreground: 30 12% 38%;
+
+    --accent: 28 55% 48%;
+    --accent-foreground: 36 45% 96%;
+
+    --success: 92 35% 38%;
+    --success-foreground: 36 45% 96%;
+
+    --destructive: 8 72% 48%;
+    --destructive-foreground: 36 45% 96%;
+
+    --border: 32 25% 78%;
+    --input: 32 25% 78%;
+    --ring: 28 45% 38%;
+
+    --radius: 0.875rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(28 45% 38%), hsl(32 55% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(32 55% 55%), hsl(28 45% 38%));
+    --gradient-bg: radial-gradient(ellipse at top left, hsl(28 45% 38% / 0.10), transparent 50%),
+                   radial-gradient(ellipse at bottom right, hsl(32 55% 55% / 0.12), transparent 50%),
+                   linear-gradient(180deg, hsl(36 38% 92%), hsl(34 32% 86%));
+    --gradient-success: linear-gradient(135deg, hsl(92 35% 38%), hsl(80 35% 42%));
+    --gradient-danger: linear-gradient(135deg, hsl(8 72% 48%), hsl(18 72% 52%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(30 25% 15% / 0.12);
+    --shadow-elegant: 0 20px 50px -20px hsl(28 45% 25% / 0.35);
+    --shadow-glow: 0 0 40px hsl(32 55% 55% / 0.45);
+
+    /* Glass */
+    --glass-bg: hsl(36 45% 96% / 0.65);
+    --glass-border: hsl(32 25% 78% / 0.6);
+
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Dark = near-black with warm cookie accents */
+    --background: 30 12% 6%;
+    --foreground: 36 30% 92%;
+
+    --card: 30 14% 10%;
+    --card-foreground: 36 30% 92%;
+
+    --popover: 30 14% 10%;
+    --popover-foreground: 36 30% 92%;
+
+    --primary: 32 55% 60%;
+    --primary-foreground: 30 12% 6%;
+    --primary-glow: 36 70% 68%;
+
+    --secondary: 30 12% 16%;
+    --secondary-foreground: 36 30% 92%;
+
+    --muted: 30 12% 14%;
+    --muted-foreground: 34 18% 68%;
+
+    --accent: 32 55% 55%;
+    --accent-foreground: 30 12% 6%;
+
+    --success: 92 40% 55%;
+    --success-foreground: 30 12% 6%;
+
+    --destructive: 8 75% 60%;
+    --destructive-foreground: 30 12% 6%;
+
+    --border: 30 12% 20%;
+    --input: 30 12% 18%;
+    --ring: 32 55% 60%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(32 55% 55%), hsl(36 70% 68%));
+    --gradient-accent: linear-gradient(135deg, hsl(36 70% 68%), hsl(32 55% 55%));
+    --gradient-bg: radial-gradient(ellipse at top left, hsl(32 55% 55% / 0.18), transparent 50%),
+                   radial-gradient(ellipse at bottom right, hsl(36 70% 68% / 0.14), transparent 50%),
+                   linear-gradient(180deg, hsl(30 12% 6%), hsl(30 12% 4%));
+    --gradient-success: linear-gradient(135deg, hsl(92 40% 50%), hsl(80 40% 52%));
+    --gradient-danger: linear-gradient(135deg, hsl(8 75% 58%), hsl(18 75% 60%));
+
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.6);
+    --shadow-elegant: 0 20px 50px -20px hsl(32 55% 55% / 0.45);
+    --shadow-glow: 0 0 40px hsl(36 70% 68% / 0.45);
+
+    --glass-bg: hsl(30 14% 10% / 0.65);
+    --glass-border: hsl(36 30% 92% / 0.08);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply text-foreground;
+    background: var(--gradient-bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tape-cell {
+    @apply flex h-12 w-12 items-center justify-center border border-border bg-card font-mono text-base font-semibold text-foreground transition-all;
+  }
+
+  .tape-cell-head {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-4px);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.4s var(--transition-smooth);
+  }
+  .animate-scale-in {
+    animation: scale-in 0.3s var(--transition-smooth);
+  }
+  .animate-slide-up {
+    animation: slide-up 0.5s var(--transition-smooth);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* React Flow theme alignment */
+.react-flow__node {
+  font-family: inherit;
+}
+.react-flow__edge-path {
+  stroke: hsl(var(--primary));
+  stroke-width: 2;
+}
+.react-flow__edge.animated .react-flow__edge-path {
+  stroke: hsl(var(--accent));
+}
+.react-flow__edge-text {
+  fill: hsl(var(--foreground));
+  font-size: 11px;
+  font-weight: 500;
+}
+.react-flow__edge-textbg {
+  fill: hsl(var(--card));
+}
+.react-flow__controls {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.react-flow__controls-button {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.react-flow__controls-button:hover {
+  background: hsl(var(--secondary));
+}
+.react-flow__background {
+  background: transparent;
+}
+.react-flow__attribution {
+  display: none;
+}
